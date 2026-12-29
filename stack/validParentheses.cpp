@@ -5,22 +5,21 @@ class Solution {
 public:
     bool isValid(string s) {
         
-        stack<char> pilha;
+        if(s.length() % 2 != 0) return false;
+
+        stack<int> pilha;
 
         for(char c : s){
+            if(c == '{') pilha.push('}');
+            else if(c == '(') pilha.push(')');
+            else if(c == '[') pilha.push(']');
 
-            if(c == '(' || c == '{' || c == '['){
-                pilha.push(c);
-            }
             else{
-                if(pilha.empty()) return false;
-                if((pilha.top() == '(' && c == ')') || (pilha.top() == '[' && c == ']') ||
-                pilha.top() == '{' && c == '}'){
-                    pilha.pop();
-                }
-                else return false;
+                if(pilha.empty() || c != pilha.top()) return false;
+                pilha.pop();
             }
         }
-        return true;
+
+        return pilha.empty();
     }
 };
